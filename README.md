@@ -1,2 +1,2 @@
-# Arya v1.3
-Download Arya-v1.3.apk
+# Arya v1.4
+Download Arya-v1.4.apk
