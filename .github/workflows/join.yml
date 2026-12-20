@@ -2,7 +2,7 @@ name: join-apk
 on:
   push:
     paths:
-      - v13p0
+      - v14p0
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,12 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Join parts into APK
-        run: cat v13p0 v13p1 v13p2 v13p3 v13p4 v13p5 > StudySynk-v13.apk
+        run: cat v14p0 v14p1 v14p2 v14p3 v14p4 v14p5 > StudySynk-v14.apk
       - name: Commit APK
         run: |
           git config user.name "arya-apk-build"
           git config user.email "arya-apk-build@users.noreply.github.com"
-          git rm -q v13p0 v13p1 v13p2 v13p3 v13p4 v13p5
-          git add StudySynk-v13.apk
-          git commit -m "Study Synk v1.3 test build"
+          git rm -q v14p0 v14p1 v14p2 v14p3 v14p4 v14p5
+          git add StudySynk-v14.apk
+          git commit -m "Study Synk v1.4 test build"
           git push
