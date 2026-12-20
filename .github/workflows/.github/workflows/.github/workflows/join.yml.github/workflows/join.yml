@@ -1,0 +1,22 @@
+name: join-apk
+on:
+  push:
+    paths:
+      - .github/workflows/join.yml
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join parts into APK
+        run: cat part_00 part_01 part_02 part_03 part_04 > StudySynk.apk
+      - name: Commit APK
+        run: |
+          git config user.name "arya-apk-build"
+          git config user.email "arya-apk-build@users.noreply.github.com"
+          git rm -q part_00 part_01 part_02 part_03 part_04
+          git add StudySynk.apk
+          git commit -m "Study Synk APK (joined from parts)"
+          git push
