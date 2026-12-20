@@ -2,7 +2,8 @@ name: join-apk
 on:
   push:
     paths:
-      - .github/workflows/join.yml
+      - part_00
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -11,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Join parts into APK
-        run: cat part_00 part_01 part_02 part_03 part_04 > StudySynk.apk
+        run: cat part_* > StudySynk.apk
       - name: Commit APK
         run: |
           git config user.name "arya-apk-build"
